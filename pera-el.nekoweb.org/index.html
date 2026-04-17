@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAPEDECK /// your name</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Literata:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+
+  <!-- Styles: инжектируем с меткой времени, чтобы браузер не кешировал -->
+  <script>
+    !(function () {
+      var l = document.createElement('link');
+      l.rel  = 'stylesheet';
+      l.href = 'css/style.css?v=' + Date.now();
+      document.head.appendChild(l);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ── TOP STRIPE ─────────────────────────────── -->
+  <div class="stripe thick">
+    <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span>
+  </div>
+
+  <!-- ── HEADER ─────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-dots">
+          <div class="logo-dot" style="background:var(--c2)"></div>
+          <div class="logo-dot" style="background:var(--c3)"></div>
+          <div class="logo-dot" style="background:var(--c4)"></div>
+        </div>
+        TAPEDECK ///
+      </div>
+      <nav>
+        <a href="#home" class="active">Home</a>
+        <a href="#posts">Posts</a>
+        <a href="#links">Links</a>
+        <a href="#guestbook">GB</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── MAIN ───────────────────────────────────── -->
+  <main>
+    <div class="site-wrap">
+
+      <!-- HERO ──────────────────────────────────── -->
+      <section class="hero reveal" id="home">
+        <p class="hero-label">▶ now loading — side a</p>
+        <h1 class="hero-title">Pera<br/>-<br/><span class="accent">El</span></h1>
+        <p class="hero-sub">Никто не MAIN, кроме Христа.</p>
+        <div class="hero-stripe">
+          <div class="stripe" style="width:80px; border-radius:2px;">
+            <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span>
+          </div>
+          <span class="hero-meta">pera-el.nekoweb.org/ · est. 2026</span>
+        </div>
+      </section>
+
+      <!-- CASSETTE DECK ─────────────────────────── -->
+      <div class="player-layout reveal">
+      <div class="deck">
+        <!-- Кнопки управления — выступают над корпусом через position:absolute -->
+        <div class="deck-controls">
+          <button id="deck-rew"  class="deck-btn">⏮ REW</button>
+          <button id="deck-play" class="deck-btn play-btn">▶ PLAY</button>
+          <button id="deck-ff"   class="deck-btn">⏭ FF</button>
+          <button id="deck-stop" class="deck-btn active">⏹ STOP</button>
+        </div>
+        <div class="deck-top">
+          <span class="deck-brand">TAPEDECK — Personal Player v2</span>
+          <div class="deck-lights">
+            <div class="deck-light" style="background:var(--c2); opacity:0.8;"></div>
+            <div class="deck-light" style="background:var(--c3); opacity:0.5;"></div>
+            <div class="deck-light" style="background:var(--c5); opacity:0.6;"></div>
+          </div>
+        </div>
+        <div class="deck-window">
+          <div class="deck-reels">
+            <div class="big-reel"></div>
+            <div class="deck-tape-line"></div>
+            <div class="deck-display">
+              <div id="deck-track-label" class="track-num">TRACK 01 / DEFTONES</div>
+              <div id="deck-track-name">▶ загружаю...</div>
+              <div id="deck-time" class="track-num" style="margin-top:2px;">0:00 / 0:00</div>
+            </div>
+            <div class="deck-tape-line"></div>
+            <div class="big-reel" style="animation-direction:reverse;"></div>
+          </div>
+        </div>
+        <div class="seek-row">
+          <span class="vol-label">POS</span>
+          <input class="tape-range" id="deck-seek" type="range" min="0" max="100" value="0" step="0.1" />
+        </div>
+        <div class="vol-row">
+          <span class="vol-label">VOL</span>
+          <div class="vol-knob" id="deck-vol-knob">
+            <div class="vol-knob-indicator"></div>
+          </div>
+          <span class="vol-label" id="deck-vol-label">72</span>
+        </div>
+      </div><!-- /.deck -->
+
+      <!-- Правая грань тейпдека с кнопкой REC -->
+      <div class="deck-right-panel">
+        <!-- <button class="rec-btn">● REC</button> -->
+      </div>
+
+      <!-- Полка кассет — рендерится из data/albums.json -->
+      <div class="tape-shelf-panel">
+        <div class="tape-shelf-header">ТЕЙПЫ</div>
+        <div id="deck-shelf"></div>
+      </div>
+      </div><!-- /.player-layout -->
+
+      <!-- MAIN GRID ─────────────────────────────── -->
+      <div class="main-grid">
+
+        <!-- COLUMN: POSTS + BADGES ──────────────── -->
+        <div>
+
+          <!-- POSTS ───────────────────────────────── -->
+          <div id="posts" class="reveal">
+            <div class="section-head">
+              <span class="section-label">Posts</span>
+              <div class="section-line"></div>
+              <span class="section-label">side a</span>
+            </div>
+            <!-- Посты рендерятся из data/posts.json через js/main.js -->
+            <div class="entries" id="entries-list"></div>
+          </div>
+
+          <!-- DIVIDER STRIPE ──────────────────────── -->
+          <div class="stripe thin" style="margin: 2rem 0; border-radius:1px;">
+            <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span>
+          </div>
+
+          <!-- BADGES ──────────────────────────────── -->
+          <div class="reveal">
+            <div class="section-head">
+              <span class="section-label">Badges</span>
+              <div class="section-line"></div>
+            </div>
+            <div class="blinkies">
+              <span class="blinky">NEKOWEB RESIDENT</span>
+              <span class="blinky">PYTHON DEV</span>
+              <span class="blinky">C-60 CHROME</span>
+              <span class="blinky">ANALOG FOREVER</span>
+              <span class="blinky">MADE WITH ♥</span>
+              <span class="blinky">NO COOKIES</span>
+              <span class="blinky">ARIZONA FAN</span>
+              <span class="blinky">EST. 2026</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- SIDEBAR ───────────────────────────────── -->
+        <aside class="sidebar">
+
+          <!-- ABOUT ───────────────────────────────── -->
+          <div class="widget reveal">
+            <div class="stripe thin">
+              <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span>
+            </div>
+            <div class="widget-head">
+              <div class="widget-dot" style="background:var(--c2);"></div>
+              About
+            </div>
+            <div class="widget-body">
+              <img class="avatar" src="img/avatar.png" alt="pera_el" />
+              <div class="about-name">pera_el</div>
+              <div class="about-handle">~pera-el @ nekoweb</div>
+              <p class="about-text">Делаю маленькие сайты и слушаю много музыки. Иногда пишу о том, что думаю.</p>
+            </div>
+          </div>
+
+          <!-- STATUS ──────────────────────────────── -->
+          <div class="widget reveal">
+            <div class="widget-head">
+              <div class="status-dot"></div>
+              Status
+            </div>
+            <div class="widget-body">
+              <div class="status-row">
+                <span class="status-key">listening</span>
+                <span class="status-val">Deftones</span>
+              </div>
+              <div class="status-row">
+                <span class="status-key">reading</span>
+                <span class="status-val">Architecture Patterns with Python: Enabling Test-Driven Development, Domain-Driven Design, and Event-Driven Microservices</span>
+              </div>
+              <div class="status-row">
+                <span class="status-key">working on</span>
+                <span class="status-val">этот сайт</span>
+              </div>
+              <div class="status-row">
+                <span class="status-key">mood</span>
+                <span class="status-val">есть такое</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- LINKS ───────────────────────────────── -->
+          <div class="widget reveal" id="links">
+            <div class="widget-head">
+              <div class="widget-dot" style="background:var(--c4);"></div>
+              Links
+            </div>
+            <div class="widget-body">
+              <div class="link-list">
+                <a href="https://pera-el.nekoweb.org/" class="link-item" target="_blank" rel="noopener">
+                  <span class="link-arrow">→</span>
+                  <span class="link-text">Nekoweb</span>
+                  <span class="link-badge">↗</span>
+                </a>
+                <a href="https://github.com/Eelyousha" class="link-item" target="_blank" rel="noopener">
+                  <span class="link-arrow">→</span>
+                  <span class="link-text">GitHub</span>
+                  <span class="link-badge">↗</span>
+                </a>
+                <a href="https://www.reddit.com/user/W1tn3z/" class="link-item" target="_blank" rel="noopener">
+                  <span class="link-arrow">→</span>
+                  <span class="link-text">Reddit</span>
+                  <span class="link-badge">↗</span>
+                </a>
+                <a href="https://letterboxd.com/pera_el/" class="link-item" target="_blank" rel="noopener">
+                  <span class="link-arrow">→</span>
+                  <span class="link-text">Letterboxd</span>
+                  <span class="link-badge">↗</span>
+                </a>
+                <a href="https://steamcommunity.com/id/ilyoushaa_/" class="link-item" target="_blank" rel="noopener">
+                  <span class="link-arrow">→</span>
+                  <span class="link-text">Gaming</span>
+                  <span class="link-badge">↗</span>
+                </a>
+                <a href="https://youtu.be/3BFTio5296w" class="link-item" target="_blank" rel="noopener">
+                  <span class="link-arrow">→</span>
+                  <span class="link-text">OnlyFans</span>
+                  <span class="link-badge">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- GUESTBOOK ───────────────────────────── -->
+          <div class="widget reveal" id="guestbook">
+            <div class="widget-head">
+              <div class="widget-dot" style="background:var(--c5);"></div>
+              Guestbook
+            </div>
+            <div class="widget-body">
+              <!-- записи рендерятся из Supabase через js/guestbook.js -->
+              <div class="gb-entries"></div>
+              <div class="gb-form">
+                <input class="gb-input" id="gb-author" type="text" placeholder="Имя (необязательно)" autocomplete="nickname" />
+                <div class="gb-row">
+                  <input class="gb-input" id="gb-message" type="text" placeholder="Оставить запись..." maxlength="300" />
+                  <button class="gb-btn" id="gb-submit">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+
+      <!-- 88×31 BUTTONS ────────────────────────────── -->
+      <div class="buttons-section reveal">
+        <div class="section-head">
+          <span class="section-label">Buttons</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="buttons-grid">
+
+          <a class="btn88" href="https://nekoweb.org" target="_blank" rel="noopener">
+            <span class="b88-top" style="background:var(--c2);color:#0d0d1a;">NEKOWEB</span>
+            <span class="b88-bot" style="background:#0d0d1a;color:var(--c2);">free hosting</span>
+          </a>
+
+          <a class="btn88" href="https://github.com/Eelyousha" target="_blank" rel="noopener">
+            <span class="b88-top" style="background:#1a1a2e;color:#fff;">GITHUB</span>
+            <span class="b88-bot" style="background:#2d2d2d;color:#aaa;">eelyousha</span>
+          </a>
+
+          <a class="btn88" href="https://letterboxd.com/pera_el/" target="_blank" rel="noopener">
+            <span class="b88-top" style="background:#2c3440;color:#ff8000;">LETTERBOXD</span>
+            <span class="b88-bot" style="background:#1a1a2e;color:#fff;">pera_el</span>
+          </a>
+
+          <a class="btn88" href="https://www.youtube.com/playlist?list=PLO4Rn7oLUrP_Ho62jJLqSvW4_dzfM2B7F" target="_blank" rel="noopener">
+            <span class="b88-top" style="background:var(--c5);color:#fff;">DEFTONES</span>
+            <span class="b88-bot" style="background:var(--ink);color:var(--c3);">chino my ♥</span>
+          </a>
+
+          <a class="btn88" href="https://www.reddit.com/user/W1tn3z/" target="_blank" rel="noopener">
+            <span class="b88-top" style="background:#ff4500;color:#fff;">REDDIT</span>
+            <span class="b88-bot" style="background:#1a1a2e;color:#ccc;">w1tn3z</span>
+          </a>
+
+          <a class="btn88" href="#" onclick="return false;">
+            <span class="b88-top" style="background:#306998;color:#ffd43b;">PYTHON</span>
+            <span class="b88-bot" style="background:#ffd43b;color:#306998;">3.12 fan</span>
+          </a>
+
+          <a class="btn88" href="#" onclick="return false;">
+            <span class="b88-top" style="background:var(--c4);color:#fff;">ANALOG</span>
+            <span class="b88-bot" style="background:var(--ink);color:var(--c1);">c-60 chrome</span>
+          </a>
+
+          <a class="btn88" href="#" onclick="return false;">
+            <span class="b88-top" style="background:var(--c3);color:var(--ink);">NO COOKIES</span>
+            <span class="b88-bot" style="background:var(--panel);color:var(--ink2);">tracking free</span>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── FOOTER ──────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">© 2026 pera_el · сделано при помощи ИИ · без куков · без трекеров<br/>
+      TAPEDECK style system · pera-el.nekoweb.org/</p>
+      <div class="footer-stripe">
+        <div class="stripe" style="width:60px; border-radius:2px; height:5px;">
+          <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── BOTTOM STRIPE ───────────────────────────── -->
+  <div class="stripe thick">
+    <span class="s1"></span><span class="s2"></span><span class="s3"></span><span class="s4"></span><span class="s5"></span>
+  </div>
+
+  <!-- Scripts: динамический импорт с меткой времени -->
+  <script type="module">
+    import('./js/main.js?v=' + Date.now());
+  </script>
+</body>
+</html>
