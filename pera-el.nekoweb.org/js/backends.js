@@ -54,38 +54,56 @@ export class YouTubeBackend {
 // ─── LOCAL AUDIO BACKEND ─────────────────────────────
 
 export class LocalAudioBackend {
-  #audio   = new Audio();
-  #tracks  = [];
-  #folder  = '';
-  #index   = 0;
-  #playing = false;
+  #audio       = new Audio();
+  #tracks      = [];
+  #folder      = '';
+  #index       = 0;
+  #playing     = false;
+  #loadPending = false;   // blocks the spurious pause fired by src change
   onStateChange = null;
   onTrackChange  = null;
 
   constructor() {
     this.#audio.addEventListener('ended', () => this.nextTrack());
     this.#audio.addEventListener('play',  () => { this.#playing = true;  this.onStateChange?.(true);  });
-    this.#audio.addEventListener('pause', () => { this.#playing = false; this.onStateChange?.(false); });
+    this.#audio.addEventListener('pause', () => {
+      if (this.#loadPending) return;   // src change in progress — not a real pause
+      this.#playing = false;
+      this.onStateChange?.(false);
+    });
   }
 
   load(album, manifest) {
-    const wasPlaying = this.#playing;
     this.#audio.pause();
     this.#playing = false;
     this.#folder  = album.folder ?? '';
     this.#tracks  = manifest?.[album.folder] ?? [];
-    this.#loadTrack(0, wasPlaying);
+    this.#loadTrack(0, false);
   }
 
   #loadTrack(i, autoplay = false) {
     if (!this.#tracks.length) return;
-    this.#index = i;
-    const folder = encodeURIComponent(this.#folder).replace(/%20/g, '%20');
+    this.#index       = i;
+    this.#loadPending = true;
+
+    const folder = encodeURIComponent(this.#folder);
     const file   = encodeURIComponent(this.#tracks[i]);
     this.#audio.src = `sounds/songs/${folder}/${file}`;
-    this.#audio.load();
+    // No explicit load() — setting src triggers browser load automatically.
+    // Waiting for canplay ensures duration is valid before playback starts.
+
     this.onTrackChange?.(this.getTrackInfo());
-    if (autoplay) this.play();
+
+    if (autoplay) {
+      this.#audio.addEventListener('canplay', () => {
+        this.#loadPending = false;
+        this.play();
+      }, { once: true });
+    } else {
+      this.#audio.addEventListener('loadedmetadata', () => {
+        this.#loadPending = false;
+      }, { once: true });
+    }
   }
 
   play()  { this.#audio.play().catch(() => {}); }

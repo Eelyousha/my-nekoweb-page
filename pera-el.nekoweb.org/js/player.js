@@ -45,7 +45,19 @@ function updateTrackDisplay() {
   const labelEl = document.getElementById('deck-track-label');
   const nameEl  = document.getElementById('deck-track-name');
   if (labelEl) labelEl.textContent = `TRACK ${String(info.index + 1).padStart(2, '0')} / ${artist}`;
-  if (nameEl && info.title) nameEl.textContent = `▶ ${info.title}`;
+
+  if (nameEl && info.title) {
+    nameEl.innerHTML = `<span class="track-text">▶ ${info.title}</span>`;
+    requestAnimationFrame(() => {
+      const span     = nameEl.querySelector('.track-text');
+      if (!span) return;
+      const overflow = span.scrollWidth - nameEl.clientWidth;
+      if (overflow > 4) {
+        span.style.setProperty('--marquee-w', `-${overflow + 8}px`);
+        span.classList.add('scrolling');
+      }
+    });
+  }
 }
 
 // ─── ПРОГРЕСС ────────────────────────────────────────
@@ -60,10 +72,11 @@ function startProgressLoop() {
     const cur = activeBackend.getCurrentTime();
     const dur = activeBackend.getDuration();
 
-    if (seekEl && dur > 0) {
-      seekEl.max   = dur;
+    if (seekEl) {
+      if (dur > 0) seekEl.max = dur;
+      const max = +seekEl.max || 1;
       seekEl.value = cur;
-      setRangeFill(seekEl, (cur / dur) * 100);
+      setRangeFill(seekEl, (cur / max) * 100);
     }
     if (timeEl) timeEl.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
   }, 100);
