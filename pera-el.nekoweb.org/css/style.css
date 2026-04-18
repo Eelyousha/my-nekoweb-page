@@ -593,15 +593,31 @@ nav a.active {
 }
 
 .tape-shelf-header {
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.25);
   padding-bottom: 8px;
   border-bottom: 1px solid rgba(255,255,255,0.07);
   margin-bottom: 10px;
 }
+
+.shelf-tabs {
+  display: flex;
+  gap: 3px;
+}
+
+.shelf-tab {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 3px 7px;
+  border-radius: 3px;
+  transition: color 0.2s, background 0.2s;
+}
+.shelf-tab:hover  { color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.04); }
+.shelf-tab.active { color: var(--tape-color); background: rgba(255,255,255,0.06); transition: color 0.35s, background 0.2s; }
 
 #deck-shelf {
   display: flex;
@@ -696,6 +712,11 @@ nav a.active {
   margin-right: 12px;
 }
 
+@keyframes rec-blink {
+  0%, 100% { color: rgba(210, 50, 50, 0.85); }
+  50%       { color: rgba(255,255,255,0.12); }
+}
+
 .rec-btn {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
@@ -703,13 +724,13 @@ nav a.active {
   font-size: 8px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.2);
   background: none;
   border: none;
   cursor: default;
   padding: 12px 2px;
   white-space: nowrap;
   user-select: none;
+  animation: rec-blink 1.4s ease-in-out infinite;
 }
 
 .deck-top {
@@ -856,6 +877,20 @@ nav a.active {
   border-color: color-mix(in srgb, var(--tape-color) 50%, rgba(255,255,255,0.12));
   transition: border-color 0.35s, color 0.12s, background 0.12s,
               transform 0.07s ease, box-shadow 0.07s ease;
+}
+
+#deck-stop {
+  background: color-mix(in srgb, var(--c5) 22%, transparent);
+  border-color: color-mix(in srgb, var(--c5) 50%, rgba(255,255,255,0.08));
+  color: rgba(255,255,255,0.6);
+  transition: border-color 0.2s, color 0.2s, background 0.2s,
+              transform 0.07s ease, box-shadow 0.07s ease;
+}
+
+#deck-stop.active {
+  background: var(--c5);
+  border-color: var(--c5);
+  color: #fff;
 }
 
 .seek-row {

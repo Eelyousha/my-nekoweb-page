@@ -1,32 +1,10 @@
 [
-  {
-    "title": "The Mix",
-    "artist": "Deftones",
-    "playlist_id": "PLO4Rn7oLUrP_Ho62jJLqSvW4_dzfM2B7F"
-  },
-  {
-    "title": "White Pony",
-    "artist": "Deftones",
-    "playlist_id": "PLLy1F0NPv5gq6Bkclk5Mio7UwvgYDwvvC"
-  },
-  {
-    "title": "Adrenaline",
-    "artist": "Deftones",
-    "playlist_id": "PLVuxmMCjaBto7HscAzZ0lrup3VsilEm3F"
-  },
-  {
-    "title": "Around the Fur",
-    "artist": "Deftones",
-    "playlist_id": "REPLAOLAK5uy_nRSkRJt8rcj69IxpxI4GP1ilibtxJmoBgCE_ME"
-  },
-  {
-    "title": "Private Music",
-    "artist": "Deftones",
-    "playlist_id": "PLfS6y9lIweW5abSzL3fu5q7pOgQ-QWmbQ"
-  },
-  {
-    "title": "Koi No Yokan",
-    "artist": "Deftones",
-    "playlist_id": "PL5AsDpj2j71wIIue7q9K9J9qRZLJJy_Ku"
-  }
+  { "type": "youtube", "title": "The Mix",        "artist": "Deftones", "playlist_id": "PLO4Rn7oLUrP_Ho62jJLqSvW4_dzfM2B7F" },
+  { "type": "youtube", "title": "Private Music",  "artist": "Deftones", "playlist_id": "PLfS6y9lIweW5abSzL3fu5q7pOgQ-QWmbQ" },
+  { "type": "local",   "title": "Adrenaline",     "artist": "Deftones", "folder": "1995 - Adrenaline [opus]" },
+  { "type": "local",   "title": "Around the Fur", "artist": "Deftones", "folder": "1997 - Around The Fur [opus]" },
+  { "type": "local",   "title": "White Pony",     "artist": "Deftones", "folder": "2000 - White Pony [opus]" },
+  { "type": "local",   "title": "Deftones",       "artist": "Deftones", "folder": "2003 - Deftones [opus]" },
+  { "type": "local",   "title": "Diamond Eyes",   "artist": "Deftones", "folder": "2010 - Diamond Eyes [opus]" },
+  { "type": "local",   "title": "Koi No Yokan",   "artist": "Deftones", "folder": "2012 - Koi No Yokan [opus]" }
 ]
